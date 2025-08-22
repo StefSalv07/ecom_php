@@ -1,0 +1,44 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Composer dependencies
+/vendor/
+
+# Node modules (if you add any frontend tools like Bootstrap via npm)
+node_modules/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+storage/logs/
+storage/framework/cache/
+storage/framework/sessions/
+storage/framework/views/
+
+# Cache
+bootstrap/cache/
+
+# PHPUnit
+.phpunit.result.cache
+
+# Backup files
+*.bak
+*.tmp
+*.temp
+
+# Coverage reports
+coverage/
+
+# Uploaded files
+/public/uploads/

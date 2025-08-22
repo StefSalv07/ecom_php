@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - UmBer Store</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/custom.css">
+    
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--dark-green) 100%);
+            color: white;
+        }
+        
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.8);
+            padding: 1rem 1.5rem;
+            transition: all 0.3s ease;
+            border-radius: 0;
+        }
+        
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .main-content {
+            margin-left: 0;
+            transition: margin-left 0.3s ease;
+        }
+        
+        .stats-card {
+            background: var(--gradient-blue-green);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .admin-header {
+            background: var(--gradient-light);
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .main-content {
+                margin-left: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <div class="text-center mb-4">
+                        <h4><i class="fas fa-crown me-2"></i>Admin Panel</h4>
+                        <hr class="text-white">
+                    </div>
+                    
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#dashboard" onclick="showSection('dashboard')">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#products" onclick="showSection('products')">
+                                <i class="fas fa-box me-2"></i>Products
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#add-product" onclick="showSection('add-product')">
+                                <i class="fas fa-plus me-2"></i>Add Product
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#users" onclick="showSection('users')">
+                                <i class="fas fa-users me-2"></i>Users
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#orders" onclick="showSection('orders')">
+                                <i class="fas fa-shopping-cart me-2"></i>Orders
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#analytics" onclick="showSection('analytics')">
+                                <i class="fas fa-chart-bar me-2"></i>Analytics
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#settings" onclick="showSection('settings')">
+                                <i class="fas fa-cog me-2"></i>Settings
+                            </a>
+                        </li>
+                        <li class="nav-item mt-4">
+                            <a class="nav-link text-warning" href="index.html">
+                                <i class="fas fa-home me-2"></i>Back to Store
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-danger" href="login.html">
+                                <i class="fas fa-sign-out-alt me-2"></i>Sign Out
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                
+                <!-- Dashboard Section -->
+                <div id="dashboard" class="content-section">
+                    <div class="admin-header">
+                        <div class="container-fluid">
+                            <h1 class="h2">Dashboard Overview</h1>
+                            <p class="text-muted">Welcome back, Admin! Here's what's happening with your store today.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-4">
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="stats-card">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-grow-1">
+                                        <h3 class="mb-0">1,234</h3>
+                                        <p class="mb-0">Total Products</p>
+                                    </div>
+                                    <i class="fas fa-box fa-2x opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="stats-card">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-grow-1">
+                                        <h3 class="mb-0">5,678</h3>
+                                        <p class="mb-0">Total Users</p>
+                                    </div>
+                                    <i class="fas fa-users fa-2x opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="stats-card">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-grow-1">
+                                        <h3 class="mb-0">$45,678</h3>
+                                        <p class="mb-0">Total Revenue</p>
+                                    </div>
+                                    <i class="fas fa-dollar-sign fa-2x opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="stats-card">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-grow-1">
+                                        <h3 class="mb-0">234</h3>
+                                        <p class="mb-0">Pending Orders</p>
+                                    </div>
+                                    <i class="fas fa-shopping-cart fa-2x opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-8 mb-4">
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-header bg-white">
+                                    <h5 class="mb-0">Recent Orders</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>Order ID</th>
+                                                    <th>Customer</th>
+                                                    <th>Amount</th>
+                                                    <th>Status</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>#ORD-001</td>
+                                                    <td>John Doe</td>
+                                                    <td>$129.99</td>
+                                                    <td><span class="badge bg-success">Completed</span></td>
+                                                    <td><button class="btn btn-sm btn-outline-primary">View</button></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>#ORD-002</td>
+                                                    <td>Jane Smith</td>
+                                                    <td>$249.99</td>
+                                                    <td><span class="badge bg-warning">Pending</span></td>
+                                                    <td><button class="btn btn-sm btn-outline-primary">View</button></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>#ORD-003</td>
+                                                    <td>Mike Johnson</td>
+                                                    <td>$89.99</td>
+                                                    <td><span class="badge bg-info">Processing</span></td>
+                                                    <td><button class="btn btn-sm btn-outline-primary">View</button></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4 mb-4">
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-header bg-white">
+                                    <h5 class="mb-0">Quick Actions</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-primary-custom" onclick="showSection('add-product')">
+                                            <i class="fas fa-plus me-2"></i>Add New Product
+                                        </button>
+                                        <button class="btn btn-outline-primary" onclick="showSection('users')">
+                                            <i class="fas fa-users me-2"></i>Manage Users
+                                        </button>
+                                        <button class="btn btn-outline-success">
+                                            <i class="fas fa-download me-2"></i>Export Data
+                                        </button>
+                                        <button class="btn btn-outline-info">
+                                            <i class="fas fa-chart-bar me-2"></i>View Analytics
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Section -->
+                <div id="products" class="content-section" style="display: none;">
+                    <div class="admin-header">
+                        <div class="container-fluid">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h1 class="h2">Product Management</h1>
+                                    <p class="text-muted">Manage your store's product inventory</p>
+                                </div>
+                                <button class="btn btn-primary-custom" onclick="showSection('add-product')">
+                                    <i class="fas fa-plus me-2"></i>Add Product
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Image</th>
+                                            <th>Product Name</th>
+                                            <th>Category</th>
+                                            <th>Price</th>
+                                            <th>Stock</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=50&h=50&fit=crop" class="rounded" width="50" height="50">
+                                            </td>
+                                            <td>Premium Wireless Headphones</td>
+                                            <td>Electronics</td>
+                                            <td>$129.99</td>
+                                            <td>45</td>
+                                            <td><span class="badge bg-success">Active</span></td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary me-1">Edit</button>
+                                                <button class="btn btn-sm btn-outline-danger">Delete</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=50&h=50&fit=crop" class="rounded" width="50" height="50">
+                                            </td>
+                                            <td>Smart Fitness Watch</td>
+                                            <td>Electronics</td>
+                                            <td>$249.99</td>
+                                            <td>23</td>
+                                            <td><span class="badge bg-success">Active</span></td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary me-1">Edit</button>
+                                                <button class="btn btn-sm btn-outline-danger">Delete</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=50&h=50&fit=crop" class="rounded" width="50" height="50">
+                                            </td>
+                                            <td>Latest Smartphone</td>
+                                            <td>Electronics</td>
+                                            <td>$699.99</td>
+                                            <td>12</td>
+                                            <td><span class="badge bg-warning">Low Stock</span></td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary me-1">Edit</button>
+                                                <button class="btn btn-sm btn-outline-danger">Delete</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Product Section -->
+                <div id="add-product" class="content-section" style="display: none;">
+                    <div class="admin-header">
+                        <div class="container-fluid">
+                            <h1 class="h2">Add New Product</h1>
+                            <p class="text-muted">Add a new product to your store inventory</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <form class="needs-validation" novalidate>
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <div class="mb-3">
+                                            <label for="productName" class="form-label">Product Name</label>
+                                            <input type="text" class="form-control" id="productName" required>
+                                            <div class="invalid-feedback">Please provide a product name.</div>
+                                        </div>
+                                        
+                                        <div class="mb-3">
+                                            <label for="productDescription" class="form-label">Description</label>
+                                            <textarea class="form-control" id="productDescription" rows="4" required></textarea>
+                                            <div class="invalid-feedback">Please provide a product description.</div>
+                                        </div>
+                                        
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="productPrice" class="form-label">Price ($)</label>
+                                                <input type="number" class="form-control" id="productPrice" step="0.01" required>
+                                                <div class="invalid-feedback">Please provide a valid price.</div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="productStock" class="form-label">Stock Quantity</label>
+                                                <input type="number" class="form-control" id="productStock" required>
+                                                <div class="invalid-feedback">Please provide stock quantity.</div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="productCategory" class="form-label">Category</label>
+                                                <select class="form-select" id="productCategory" required>
+                                                    <option value="">Choose category...</option>
+                                                    <option value="electronics">Electronics</option>
+                                                    <option value="fashion">Fashion</option>
+                                                    <option value="home">Home & Garden</option>
+                                                    <option value="sports">Sports</option>
+                                                    <option value="books">Books</option>
+                                                </select>
+                                                <div class="invalid-feedback">Please select a category.</div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="productBrand" class="form-label">Brand</label>
+                                                <input type="text" class="form-control" id="productBrand">
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="productSKU" class="form-label">SKU</label>
+                                                <input type="text" class="form-control" id="productSKU">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="productWeight" class="form-label">Weight (kg)</label>
+                                                <input type="number" class="form-control" id="productWeight" step="0.01">
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mb-3">
+                                            <label for="productTags" class="form-label">Tags (comma separated)</label>
+                                            <input type="text" class="form-control" id="productTags" placeholder="e.g., wireless, bluetooth, headphones">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-4">
+                                        <div class="mb-3">
+                                            <label for="productImage" class="form-label">Product Image</label>
+                                            <input type="file" class="form-control" id="productImage" accept="image/*">
+                                            <div class="mt-2">
+                                                <div id="imagePreview" class="border rounded p-3 text-center text-muted" style="min-height: 200px; display: flex; align-items: center; justify-content: center;">
+                                                    <div>
+                                                        <i class="fas fa-image fa-3x mb-2"></i>
+                                                        <p>Image preview will appear here</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mb-3">
+                                            <label class="form-label">Product Status</label>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="productStatus" id="statusActive" value="active" checked>
+                                                <label class="form-check-label" for="statusActive">Active</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="productStatus" id="statusDraft" value="draft">
+                                                <label class="form-check-label" for="statusDraft">Draft</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="productStatus" id="statusInactive" value="inactive">
+                                                <label class="form-check-label" for="statusInactive">Inactive</label>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mb-3">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="featuredProduct">
+                                                <label class="form-check-label" for="featuredProduct">Featured Product</label>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mb-3">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="onSale">
+                                                <label class="form-check-label" for="onSale">On Sale</label>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mb-3" id="salePrice" style="display: none;">
+                                            <label for="productSalePrice" class="form-label">Sale Price ($)</label>
+                                            <input type="number" class="form-control" id="productSalePrice" step="0.01">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <hr>
+                                
+                                <div class="d-flex justify-content-between">
+                                    <button type="button" class="btn btn-outline-secondary" onclick="showSection('products')">
+                                        <i class="fas fa-arrow-left me-2"></i>Back to Products
+                                    </button>
+                                    <div>
+                                        <button type="button" class="btn btn-outline-primary me-2">Save as Draft</button>
+                                        <button type="submit" class="btn btn-primary-custom">
+                                            <i class="fas fa-save me-2"></i>Add Product
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Section -->
+                <div id="users" class="content-section" style="display: none;">
+                    <div class="admin-header">
+                        <div class="container-fluid">
+                            <h1 class="h2">User Management</h1>
+                            <p class="text-muted">Manage customer accounts and administrators</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>User ID</th>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Role</th>
+                                            <th>Status</th>
+                                            <th>Join Date</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>#USR-001</td>
+                                            <td>John Doe</td>
+                                            <td>john@example.com</td>
+                                            <td><span class="badge bg-primary">Customer</span></td>
+                                            <td><span class="badge bg-success">Active</span></td>
+                                            <td>2024-01-15</td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary me-1">View</button>
+                                                <button class="btn btn-sm btn-outline-warning me-1">Edit</button>
+                                                <button class="btn btn-sm btn-outline-danger">Suspend</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>#USR-002</td>
+                                            <td>Jane Smith</td>
+                                            <td>jane@example.com</td>
+                                            <td><span class="badge bg-warning">Admin</span></td>
+                                            <td><span class="badge bg-success">Active</span></td>
+                                            <td>2024-01-10</td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary me-1">View</button>
+                                                <button class="btn btn-sm btn-outline-warning me-1">Edit</button>
+                                                <button class="btn btn-sm btn-outline-danger">Suspend</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orders Section -->
+                <div id="orders" class="content-section" style="display: none;">
+                    <div class="admin-header">
+                        <div class="container-fluid">
+                            <h1 class="h2">Order Management</h1>
+                            <p class="text-muted">Track and manage customer orders</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Order ID</th>
+                                            <th>Customer</th>
+                                            <th>Products</th>
+                                            <th>Amount</th>
+                                            <th>Status</th>
+                                            <th>Date</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>#ORD-001</td>
+                                            <td>John Doe</td>
+                                            <td>3 items</td>
+                                            <td>$469.97</td>
+                                            <td><span class="badge bg-success">Completed</span></td>
+                                            <td>2024-08-20</td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary me-1">View</button>
+                                                <button class="btn btn-sm btn-outline-info">Track</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>#ORD-002</td>
+                                            <td>Jane Smith</td>
+                                            <td>1 item</td>
+                                            <td>$249.99</td>
+                                            <td><span class="badge bg-warning">Pending</span></td>
+                                            <td>2024-08-21</td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary me-1">View</button>
+                                                <button class="btn btn-sm btn-outline-success">Process</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Section -->
+                <div id="analytics" class="content-section" style="display: none;">
+                    <div class="admin-header">
+                        <div class="container-fluid">
+                            <h1 class="h2">Analytics & Reports</h1>
+                            <p class="text-muted">Business insights and performance metrics</p>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-body text-center p-5">
+                                    <i class="fas fa-chart-line fa-4x text-muted mb-3"></i>
+                                    <h4>Analytics Dashboard</h4>
+                                    <p class="text-muted">Advanced analytics and reporting features will be integrated here in Phase 2 with PHP backend.</p>
+                                    <button class="btn btn-primary-custom">View Sample Reports</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Section -->
+                <div id="settings" class="content-section" style="display: none;">
+                    <div class="admin-header">
+                        <div class="container-fluid">
+                            <h1 class="h2">System Settings</h1>
+                            <p class="text-muted">Configure store settings and preferences</p>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-header bg-white">
+                                    <h5 class="mb-0">General Settings</h5>
+                                </div>
+                                <div class="card-body">
+                                    <form>
+                                        <div class="mb-3">
+                                            <label for="storeName" class="form-label">Store Name</label>
+                                            <input type="text" class="form-control" id="storeName" value="UmBer Store">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="storeEmail" class="form-label">Store Email</label>
+                                            <input type="email" class="form-control" id="storeEmail" value="info@umberstore.com">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="storePhone" class="form-label">Store Phone</label>
+                                            <input type="tel" class="form-control" id="storePhone" value="+1 (555) 123-4567">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="storeAddress" class="form-label">Store Address</label>
+                                            <textarea class="form-control" id="storeAddress" rows="3">123 Commerce Street, Business District, New York, NY 10001</textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary-custom">Save Changes</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4">
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-header bg-white">
+                                    <h5 class="mb-0">Quick Actions</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-outline-primary">Backup Database</button>
+                                        <button class="btn btn-outline-info">Export Products</button>
+                                        <button class="btn btn-outline-success">Clear Cache</button>
+                                        <button class="btn btn-outline-warning">Update System</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="js/main.js"></script>
+    
+    <script>
+        // Admin Dashboard JavaScript
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).style.display = 'block';
+            
+            // Update active nav link
+            document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`[href="#${sectionId}"]`).classList.add('active');
+        }
+
+        // Image preview functionality
+        document.getElementById('productImage').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const preview = document.getElementById('imagePreview');
+            
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.innerHTML = `<img src="${e.target.result}" class="img-fluid rounded" style="max-height: 200px;">`;
+                }
+                reader.readAsDataURL(file);
+            } else {
+                preview.innerHTML = `
+                    <div>
+                        <i class="fas fa-image fa-3x mb-2"></i>
+                        <p>Image preview will appear here</p>
+                    </div>
+                `;
+            }
+        });
+
+        // Show/hide sale price field
+        document.getElementById('onSale').addEventListener('change', function() {
+            const salePriceField = document.getElementById('salePrice');
+            if (this.checked) {
+                salePriceField.style.display = 'block';
+            } else {
+                salePriceField.style.display = 'none';
+            }
+        });
+
+        // Form validation
+        document.addEventListener('DOMContentLoaded', function() {
+            const forms = document.querySelectorAll('.needs-validation');
+            
+            forms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    if (form.checkValidity()) {
+                        showToast('Product added successfully!', 'success');
+                        form.reset();
+                        document.getElementById('imagePreview').innerHTML = `
+                            <div>
+                                <i class="fas fa-image fa-3x mb-2"></i>
+                                <p>Image preview will appear here</p>
+                            </div>
+                        `;
+                        form.classList.remove('was-validated');
+                    } else {
+                        showToast('Please fill in all required fields correctly.', 'error');
+                    }
+                    
+                    form.classList.add('was-validated');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
