@@ -1,597 +1,878 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>UmBer Store - Premium eCommerce Experience</title>
-    
-    <!-- Bootstrap 5.3 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/custom.css">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0idXJsKCNncmFkaWVudDApIi8+CjxwYXRoIGQ9Ik0xNiA4VjI0IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNOCAxNkgyNCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGR3ZnMKPGxpbmVhckdyYWRpZW50IGlkPSJncmFkaWVudDAiIHgxPSIwIiB5MT0iMCIgeDI9IjMyIiB5Mj0iMzIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzREQUJGNyIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1MUNGNTCI+PC9zdG9wPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+PC9zdmc+">
-    
-    <!-- Meta Tags for SEO -->
-    <meta name="description" content="UmBer Store - Your premium destination for quality products with amazing deals and fast delivery.">
-    <meta name="keywords" content="ecommerce, online shopping, deals, products, store">
-    <meta name="author" content="UmBer Store">
-    <meta name="robots" content="index, follow">
-    
-    <!-- Open Graph Tags -->
-    <meta property="og:title" content="UmBer Store - Premium eCommerce Experience">
-    <meta property="og:description" content="Discover amazing products with unbeatable deals and premium shopping experience.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://umberstore.com">
-    <meta property="og:image" content="https://umberstore.com/assets/og-image.jpg">
-</head>
-<body>
 
+    <!-- Bootstrap 5.3 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/custom.css" />
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0idXJsKCNncmFkaWVudDApIi8+CjxwYXRoIGQ9Ik0xNiA4VjI0IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNOCAxNkgyNCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGR3ZnMKPGxpbmVhckdyYWRpZW50IGlkPSJncmFkaWVudDAiIHgxPSIwIiB5MT0iMCIgeDI9IjMyIiB5Mj0iMzIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzREQUJGNyIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1MUNGNTCI+PC9zdG9wPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+PC9zdmc+"
+    />
+
+    <!-- Meta Tags for SEO -->
+    <meta
+      name="description"
+      content="UmBer Store - Your premium destination for quality products with amazing deals and fast delivery."
+    />
+    <meta
+      name="keywords"
+      content="ecommerce, online shopping, deals, products, store"
+    />
+    <meta name="author" content="UmBer Store" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph Tags -->
+    <meta
+      property="og:title"
+      content="UmBer Store - Premium eCommerce Experience"
+    />
+    <meta
+      property="og:description"
+      content="Discover amazing products with unbeatable deals and premium shopping experience."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://umberstore.com" />
+    <meta
+      property="og:image"
+      content="https://umberstore.com/assets/og-image.jpg"
+    />
+  </head>
+  <body>
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="#home">
-                <i class="fas fa-shopping-bag me-2"></i>UmBer Store
+      <div class="container">
+        <a class="navbar-brand" href="#home">
+          <i class="fas fa-shopping-bag me-2"></i>UmBer Store
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">Home</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                <i class="fas fa-user me-1"></i>Account
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="login.php"
+                    ><i class="fas fa-sign-in-alt me-2"></i>Login</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="signup.php"
+                    ><i class="fas fa-user-plus me-2"></i>Sign Up</a
+                  >
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item" href="admin-signup.html"
+                    ><i class="fas fa-user-shield me-2"></i>Admin Signup</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About Us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact Us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="services.html">Our Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="products.html">View Products</a>
+            </li>
+          </ul>
+
+          <div class="navbar-nav ms-auto">
+            <a
+              class="nav-link"
+              href="#"
+              data-bs-toggle="modal"
+              data-bs-target="#searchModal"
+            >
+              <i class="fas fa-search"></i>
             </a>
-            
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav mx-auto">
-                    <li class="nav-item">
-                        <a class="nav-link active" href="#home">Home</a>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="fas fa-user me-1"></i>Account
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="login.html"><i class="fas fa-sign-in-alt me-2"></i>Login</a></li>
-                            <li><a class="dropdown-item" href="signup.html"><i class="fas fa-user-plus me-2"></i>Sign Up</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="admin-signup.html"><i class="fas fa-user-shield me-2"></i>Admin Signup</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="about.html">About Us</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="contact.html">Contact Us</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="services.html">Our Services</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="products.html">View Products</a>
-                    </li>
-                </ul>
-                
-                <div class="navbar-nav ms-auto">
-                    <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#searchModal">
-                        <i class="fas fa-search"></i>
-                    </a>
-                    <a class="nav-link" href="#" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
-                        <i class="fas fa-shopping-cart"></i>
-                        <span class="badge bg-danger rounded-pill ms-1">3</span>
-                    </a>
-                    <a class="nav-link" href="#">
-                        <i class="fas fa-heart"></i>
-                        <span class="badge bg-danger rounded-pill ms-1">2</span>
-                    </a>
-                </div>
-            </div>
+            <a
+              class="nav-link"
+              href="#"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#cartOffcanvas"
+            >
+              <i class="fas fa-shopping-cart"></i>
+              <span class="badge bg-danger rounded-pill ms-1">3</span>
+            </a>
+            <a class="nav-link" href="#">
+              <i class="fas fa-heart"></i>
+              <span class="badge bg-danger rounded-pill ms-1">2</span>
+            </a>
+          </div>
         </div>
+      </div>
     </nav>
 
     <!-- Hero Section with Carousel -->
     <section id="home" class="hero-section">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6 mb-4 mb-lg-0">
-                    <div class="hero-content fade-in">
-                        <h1>Welcome to UmBer Store</h1>
-                        <p class="lead">Discover premium products with unbeatable deals and experience shopping like never before. Quality guaranteed, satisfaction promised.</p>
-                        <div class="hero-buttons">
-                            <a href="#featured-products" class="btn btn-primary-custom me-3">Shop Now</a>
-                            <a href="#about" class="btn btn-outline-custom">Learn More</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div id="heroCarousel" class="carousel slide carousel-custom fade-in" data-bs-ride="carousel" data-bs-interval="4000">
-                        <div class="carousel-indicators">
-                            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
-                            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
-                            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
-                        </div>
-                        <div class="carousel-inner">
-                            <div class="carousel-item active">
-                                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=400&fit=crop&crop=center" class="d-block w-100" alt="Summer Sale">
-                                <div class="carousel-caption d-none d-md-block">
-                                    <h5>Summer Sale 2024</h5>
-                                    <p>Up to 70% off on selected items</p>
-                                </div>
-                            </div>
-                            <div class="carousel-item">
-                                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=400&fit=crop&crop=center" class="d-block w-100" alt="New Arrivals">
-                                <div class="carousel-caption d-none d-md-block">
-                                    <h5>New Arrivals</h5>
-                                    <p>Latest trends and styles just for you</p>
-                                </div>
-                            </div>
-                            <div class="carousel-item">
-                                <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800&h=400&fit=crop&crop=center" class="d-block w-100" alt="Free Shipping">
-                                <div class="carousel-caption d-none d-md-block">
-                                    <h5>Free Shipping</h5>
-                                    <p>On orders over $50 worldwide</p>
-                                </div>
-                            </div>
-                        </div>
-                        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
-                            <span class="carousel-control-prev-icon"></span>
-                        </button>
-                        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
-                            <span class="carousel-control-next-icon"></span>
-                        </button>
-                    </div>
-                </div>
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-4 mb-lg-0">
+            <div class="hero-content fade-in">
+              <h1>Welcome to UmBer Store</h1>
+              <p class="lead">
+                Discover premium products with unbeatable deals and experience
+                shopping like never before. Quality guaranteed, satisfaction
+                promised.
+              </p>
+              <div class="hero-buttons">
+                <a href="#featured-products" class="btn btn-primary-custom me-3"
+                  >Shop Now</a
+                >
+                <a href="#about" class="btn btn-outline-custom">Learn More</a>
+              </div>
             </div>
+          </div>
+          <div class="col-lg-6">
+            <div
+              id="heroCarousel"
+              class="carousel slide carousel-custom fade-in"
+              data-bs-ride="carousel"
+              data-bs-interval="4000"
+            >
+              <div class="carousel-indicators">
+                <button
+                  type="button"
+                  data-bs-target="#heroCarousel"
+                  data-bs-slide-to="0"
+                  class="active"
+                ></button>
+                <button
+                  type="button"
+                  data-bs-target="#heroCarousel"
+                  data-bs-slide-to="1"
+                ></button>
+                <button
+                  type="button"
+                  data-bs-target="#heroCarousel"
+                  data-bs-slide-to="2"
+                ></button>
+              </div>
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img
+                    src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=400&fit=crop&crop=center"
+                    class="d-block w-100"
+                    alt="Summer Sale"
+                  />
+                  <div class="carousel-caption d-none d-md-block">
+                    <h5>Summer Sale 2024</h5>
+                    <p>Up to 70% off on selected items</p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=400&fit=crop&crop=center"
+                    class="d-block w-100"
+                    alt="New Arrivals"
+                  />
+                  <div class="carousel-caption d-none d-md-block">
+                    <h5>New Arrivals</h5>
+                    <p>Latest trends and styles just for you</p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800&h=400&fit=crop&crop=center"
+                    class="d-block w-100"
+                    alt="Free Shipping"
+                  />
+                  <div class="carousel-caption d-none d-md-block">
+                    <h5>Free Shipping</h5>
+                    <p>On orders over $50 worldwide</p>
+                  </div>
+                </div>
+              </div>
+              <button
+                class="carousel-control-prev"
+                type="button"
+                data-bs-target="#heroCarousel"
+                data-bs-slide="prev"
+              >
+                <span class="carousel-control-prev-icon"></span>
+              </button>
+              <button
+                class="carousel-control-next"
+                type="button"
+                data-bs-target="#heroCarousel"
+                data-bs-slide="next"
+              >
+                <span class="carousel-control-next-icon"></span>
+              </button>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Features Section -->
     <section class="section-padding">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="feature-box fade-in">
-                        <div class="icon">
-                            <i class="fas fa-shipping-fast"></i>
-                        </div>
-                        <h4>Free Shipping</h4>
-                        <p>Free shipping on orders over $50. Fast and reliable delivery worldwide.</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="feature-box fade-in">
-                        <div class="icon">
-                            <i class="fas fa-shield-alt"></i>
-                        </div>
-                        <h4>Secure Payment</h4>
-                        <p>100% secure payment with SSL encryption. Your data is safe with us.</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="feature-box fade-in">
-                        <div class="icon">
-                            <i class="fas fa-undo"></i>
-                        </div>
-                        <h4>Easy Returns</h4>
-                        <p>30-day return policy. No questions asked, hassle-free returns.</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="feature-box fade-in">
-                        <div class="icon">
-                            <i class="fas fa-headset"></i>
-                        </div>
-                        <h4>24/7 Support</h4>
-                        <p>Round-the-clock customer support. We're here to help anytime.</p>
-                    </div>
-                </div>
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="feature-box fade-in">
+              <div class="icon">
+                <i class="fas fa-shipping-fast"></i>
+              </div>
+              <h4>Free Shipping</h4>
+              <p>
+                Free shipping on orders over $50. Fast and reliable delivery
+                worldwide.
+              </p>
             </div>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="feature-box fade-in">
+              <div class="icon">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <h4>Secure Payment</h4>
+              <p>
+                100% secure payment with SSL encryption. Your data is safe with
+                us.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="feature-box fade-in">
+              <div class="icon">
+                <i class="fas fa-undo"></i>
+              </div>
+              <h4>Easy Returns</h4>
+              <p>
+                30-day return policy. No questions asked, hassle-free returns.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="feature-box fade-in">
+              <div class="icon">
+                <i class="fas fa-headset"></i>
+              </div>
+              <h4>24/7 Support</h4>
+              <p>
+                Round-the-clock customer support. We're here to help anytime.
+              </p>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Deals Section -->
     <section class="section-padding bg-light">
-        <div class="container">
-            <h2 class="section-title fade-in">Exclusive Deals</h2>
-            <div class="row">
-                <div class="col-lg-4 col-md-6 mb-4">
-                    <div class="deal-card fade-in">
-                        <h4>Weekend Special</h4>
-                        <div class="deal-percentage">50%</div>
-                        <p>OFF on Electronics</p>
-                        <a href="#" class="btn btn-light">Shop Now</a>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 mb-4">
-                    <div class="deal-card fade-in">
-                        <h4>Fashion Sale</h4>
-                        <div class="deal-percentage">30%</div>
-                        <p>OFF on Clothing</p>
-                        <a href="#" class="btn btn-light">Shop Now</a>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 mb-4">
-                    <div class="deal-card fade-in">
-                        <h4>Home & Garden</h4>
-                        <div class="deal-percentage">40%</div>
-                        <p>OFF on Home Decor</p>
-                        <a href="#" class="btn btn-light">Shop Now</a>
-                    </div>
-                </div>
+      <div class="container">
+        <h2 class="section-title fade-in">Exclusive Deals</h2>
+        <div class="row">
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="deal-card fade-in">
+              <h4>Weekend Special</h4>
+              <div class="deal-percentage">50%</div>
+              <p>OFF on Electronics</p>
+              <a href="#" class="btn btn-light">Shop Now</a>
             </div>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="deal-card fade-in">
+              <h4>Fashion Sale</h4>
+              <div class="deal-percentage">30%</div>
+              <p>OFF on Clothing</p>
+              <a href="#" class="btn btn-light">Shop Now</a>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="deal-card fade-in">
+              <h4>Home & Garden</h4>
+              <div class="deal-percentage">40%</div>
+              <p>OFF on Home Decor</p>
+              <a href="#" class="btn btn-light">Shop Now</a>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Featured Products Section -->
     <section id="featured-products" class="section-padding">
-        <div class="container">
-            <h2 class="section-title fade-in">Featured Products</h2>
-            <div class="row">
-                <!-- Product 1 -->
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="product-card fade-in">
-                        <div class="position-relative">
-                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop" class="card-img-top" alt="Wireless Headphones">
-                            <span class="badge-new">New</span>
-                            <button class="btn btn-light position-absolute top-0 end-0 m-2 rounded-circle add-to-wishlist" data-product-id="1">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                        <div class="card-body">
-                            <h5 class="card-title">Premium Wireless Headphones</h5>
-                            <p class="card-text">High-quality sound with noise cancellation technology.</p>
-                            <div class="price">$129.99 <span class="original-price">$199.99</span></div>
-                            <button class="btn btn-primary-custom w-100 add-to-cart" data-product-id="1" data-product-name="Premium Wireless Headphones">
-                                <i class="fas fa-shopping-cart me-2"></i>Add to Cart
-                            </button>
-                        </div>
-                    </div>
+      <div class="container">
+        <h2 class="section-title fade-in">Featured Products</h2>
+        <div class="row">
+          <!-- Product 1 -->
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="product-card fade-in">
+              <div class="position-relative">
+                <img
+                  src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop"
+                  class="card-img-top"
+                  alt="Wireless Headphones"
+                />
+                <span class="badge-new">New</span>
+                <button
+                  class="btn btn-light position-absolute top-0 end-0 m-2 rounded-circle add-to-wishlist"
+                  data-product-id="1"
+                >
+                  <i class="far fa-heart"></i>
+                </button>
+              </div>
+              <div class="card-body">
+                <h5 class="card-title">Premium Wireless Headphones</h5>
+                <p class="card-text">
+                  High-quality sound with noise cancellation technology.
+                </p>
+                <div class="price">
+                  $129.99 <span class="original-price">$199.99</span>
                 </div>
-
-                <!-- Product 2 -->
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="product-card fade-in">
-                        <div class="position-relative">
-                            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop" class="card-img-top" alt="Smartwatch">
-                            <span class="badge-sale">Sale</span>
-                            <button class="btn btn-light position-absolute top-0 end-0 m-2 rounded-circle add-to-wishlist" data-product-id="2">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                        <div class="card-body">
-                            <h5 class="card-title">Smart Fitness Watch</h5>
-                            <p class="card-text">Track your fitness goals with advanced health monitoring.</p>
-                            <div class="price">$249.99 <span class="original-price">$349.99</span></div>
-                            <button class="btn btn-primary-custom w-100 add-to-cart" data-product-id="2" data-product-name="Smart Fitness Watch">
-                                <i class="fas fa-shopping-cart me-2"></i>Add to Cart
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 3 -->
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="product-card fade-in">
-                        <div class="position-relative">
-                            <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&h=300&fit=crop" class="card-img-top" alt="Smartphone">
-                            <button class="btn btn-light position-absolute top-0 end-0 m-2 rounded-circle add-to-wishlist" data-product-id="3">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                        <div class="card-body">
-                            <h5 class="card-title">Latest Smartphone</h5>
-                            <p class="card-text">Cutting-edge technology with amazing camera quality.</p>
-                            <div class="price">$699.99</div>
-                            <button class="btn btn-primary-custom w-100 add-to-cart" data-product-id="3" data-product-name="Latest Smartphone">
-                                <i class="fas fa-shopping-cart me-2"></i>Add to Cart
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 4 -->
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="product-card fade-in">
-                        <div class="position-relative">
-                            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=300&fit=crop" class="card-img-top" alt="Laptop">
-                            <span class="badge-new">New</span>
-                            <button class="btn btn-light position-absolute top-0 end-0 m-2 rounded-circle add-to-wishlist" data-product-id="4">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                        <div class="card-body">
-                            <h5 class="card-title">Ultra-Thin Laptop</h5>
-                            <p class="card-text">Powerful performance in a sleek, portable design.</p>
-                            <div class="price">$1,299.99 <span class="original-price">$1,599.99</span></div>
-                            <button class="btn btn-primary-custom w-100 add-to-cart" data-product-id="4" data-product-name="Ultra-Thin Laptop">
-                                <i class="fas fa-shopping-cart me-2"></i>Add to Cart
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 5 -->
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="product-card fade-in">
-                        <div class="position-relative">
-                            <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=300&fit=crop" class="card-img-top" alt="Sunglasses">
-                            <button class="btn btn-light position-absolute top-0 end-0 m-2 rounded-circle add-to-wishlist" data-product-id="5">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                        <div class="card-body">
-                            <h5 class="card-title">Designer Sunglasses</h5>
-                            <p class="card-text">Premium eyewear with UV protection and style.</p>
-                            <div class="price">$89.99 <span class="original-price">$129.99</span></div>
-                            <button class="btn btn-primary-custom w-100 add-to-cart" data-product-id="5" data-product-name="Designer Sunglasses">
-                                <i class="fas fa-shopping-cart me-2"></i>Add to Cart
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 6 -->
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="product-card fade-in">
-                        <div class="position-relative">
-                            <img src="https://images.unsplash.com/photo-1544966503-7cc5ac882d8a?w=400&h=300&fit=crop" class="card-img-top" alt="Backpack">
-                            <span class="badge-sale">Sale</span>
-                            <button class="btn btn-light position-absolute top-0 end-0 m-2 rounded-circle add-to-wishlist" data-product-id="6">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                        <div class="card-body">
-                            <h5 class="card-title">Travel Backpack</h5>
-                            <p class="card-text">Durable and spacious backpack for all your adventures.</p>
-                            <div class="price">$59.99 <span class="original-price">$89.99</span></div>
-                            <button class="btn btn-primary-custom w-100 add-to-cart" data-product-id="6" data-product-name="Travel Backpack">
-                                <i class="fas fa-shopping-cart me-2"></i>Add to Cart
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 7 -->
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="product-card fade-in">
-                        <div class="position-relative">
-                            <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=300&fit=crop" class="card-img-top" alt="Sneakers">
-                            <button class="btn btn-light position-absolute top-0 end-0 m-2 rounded-circle add-to-wishlist" data-product-id="7">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                        <div class="card-body">
-                            <h5 class="card-title">Athletic Sneakers</h5>
-                            <p class="card-text">Comfortable and stylish sneakers for everyday wear.</p>
-                            <div class="price">$119.99</div>
-                            <button class="btn btn-primary-custom w-100 add-to-cart" data-product-id="7" data-product-name="Athletic Sneakers">
-                                <i class="fas fa-shopping-cart me-2"></i>Add to Cart
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 8 -->
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="product-card fade-in">
-                        <div class="position-relative">
-                            <img src="https://images.unsplash.com/photo-1594736797933-d0d4a734bb78?w=400&h=300&fit=crop" class="card-img-top" alt="Coffee Maker">
-                            <span class="badge-new">New</span>
-                            <button class="btn btn-light position-absolute top-0 end-0 m-2 rounded-circle add-to-wishlist" data-product-id="8">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                        <div class="card-body">
-                            <h5 class="card-title">Premium Coffee Maker</h5>
-                            <p class="card-text">Brew the perfect cup with our advanced coffee maker.</p>
-                            <div class="price">$199.99 <span class="original-price">$249.99</span></div>
-                            <button class="btn btn-primary-custom w-100 add-to-cart" data-product-id="8" data-product-name="Premium Coffee Maker">
-                                <i class="fas fa-shopping-cart me-2"></i>Add to Cart
-                            </button>
-                        </div>
-                    </div>
-                </div>
+                <button
+                  class="btn btn-primary-custom w-100 add-to-cart"
+                  data-product-id="1"
+                  data-product-name="Premium Wireless Headphones"
+                >
+                  <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                </button>
+              </div>
             </div>
-            
-            <div class="text-center mt-5">
-                <a href="products.html" class="btn btn-outline-custom btn-lg">View All Products</a>
+          </div>
+
+          <!-- Product 2 -->
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="product-card fade-in">
+              <div class="position-relative">
+                <img
+                  src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop"
+                  class="card-img-top"
+                  alt="Smartwatch"
+                />
+                <span class="badge-sale">Sale</span>
+                <button
+                  class="btn btn-light position-absolute top-0 end-0 m-2 rounded-circle add-to-wishlist"
+                  data-product-id="2"
+                >
+                  <i class="far fa-heart"></i>
+                </button>
+              </div>
+              <div class="card-body">
+                <h5 class="card-title">Smart Fitness Watch</h5>
+                <p class="card-text">
+                  Track your fitness goals with advanced health monitoring.
+                </p>
+                <div class="price">
+                  $249.99 <span class="original-price">$349.99</span>
+                </div>
+                <button
+                  class="btn btn-primary-custom w-100 add-to-cart"
+                  data-product-id="2"
+                  data-product-name="Smart Fitness Watch"
+                >
+                  <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                </button>
+              </div>
             </div>
+          </div>
+
+          <!-- Product 3 -->
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="product-card fade-in">
+              <div class="position-relative">
+                <img
+                  src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&h=300&fit=crop"
+                  class="card-img-top"
+                  alt="Smartphone"
+                />
+                <button
+                  class="btn btn-light position-absolute top-0 end-0 m-2 rounded-circle add-to-wishlist"
+                  data-product-id="3"
+                >
+                  <i class="far fa-heart"></i>
+                </button>
+              </div>
+              <div class="card-body">
+                <h5 class="card-title">Latest Smartphone</h5>
+                <p class="card-text">
+                  Cutting-edge technology with amazing camera quality.
+                </p>
+                <div class="price">$699.99</div>
+                <button
+                  class="btn btn-primary-custom w-100 add-to-cart"
+                  data-product-id="3"
+                  data-product-name="Latest Smartphone"
+                >
+                  <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 4 -->
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="product-card fade-in">
+              <div class="position-relative">
+                <img
+                  src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=300&fit=crop"
+                  class="card-img-top"
+                  alt="Laptop"
+                />
+                <span class="badge-new">New</span>
+                <button
+                  class="btn btn-light position-absolute top-0 end-0 m-2 rounded-circle add-to-wishlist"
+                  data-product-id="4"
+                >
+                  <i class="far fa-heart"></i>
+                </button>
+              </div>
+              <div class="card-body">
+                <h5 class="card-title">Ultra-Thin Laptop</h5>
+                <p class="card-text">
+                  Powerful performance in a sleek, portable design.
+                </p>
+                <div class="price">
+                  $1,299.99 <span class="original-price">$1,599.99</span>
+                </div>
+                <button
+                  class="btn btn-primary-custom w-100 add-to-cart"
+                  data-product-id="4"
+                  data-product-name="Ultra-Thin Laptop"
+                >
+                  <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 5 -->
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="product-card fade-in">
+              <div class="position-relative">
+                <img
+                  src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=300&fit=crop"
+                  class="card-img-top"
+                  alt="Sunglasses"
+                />
+                <button
+                  class="btn btn-light position-absolute top-0 end-0 m-2 rounded-circle add-to-wishlist"
+                  data-product-id="5"
+                >
+                  <i class="far fa-heart"></i>
+                </button>
+              </div>
+              <div class="card-body">
+                <h5 class="card-title">Designer Sunglasses</h5>
+                <p class="card-text">
+                  Premium eyewear with UV protection and style.
+                </p>
+                <div class="price">
+                  $89.99 <span class="original-price">$129.99</span>
+                </div>
+                <button
+                  class="btn btn-primary-custom w-100 add-to-cart"
+                  data-product-id="5"
+                  data-product-name="Designer Sunglasses"
+                >
+                  <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 6 -->
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="product-card fade-in">
+              <div class="position-relative">
+                <img
+                  src="https://images.unsplash.com/photo-1544966503-7cc5ac882d8a?w=400&h=300&fit=crop"
+                  class="card-img-top"
+                  alt="Backpack"
+                />
+                <span class="badge-sale">Sale</span>
+                <button
+                  class="btn btn-light position-absolute top-0 end-0 m-2 rounded-circle add-to-wishlist"
+                  data-product-id="6"
+                >
+                  <i class="far fa-heart"></i>
+                </button>
+              </div>
+              <div class="card-body">
+                <h5 class="card-title">Travel Backpack</h5>
+                <p class="card-text">
+                  Durable and spacious backpack for all your adventures.
+                </p>
+                <div class="price">
+                  $59.99 <span class="original-price">$89.99</span>
+                </div>
+                <button
+                  class="btn btn-primary-custom w-100 add-to-cart"
+                  data-product-id="6"
+                  data-product-name="Travel Backpack"
+                >
+                  <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 7 -->
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="product-card fade-in">
+              <div class="position-relative">
+                <img
+                  src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=300&fit=crop"
+                  class="card-img-top"
+                  alt="Sneakers"
+                />
+                <button
+                  class="btn btn-light position-absolute top-0 end-0 m-2 rounded-circle add-to-wishlist"
+                  data-product-id="7"
+                >
+                  <i class="far fa-heart"></i>
+                </button>
+              </div>
+              <div class="card-body">
+                <h5 class="card-title">Athletic Sneakers</h5>
+                <p class="card-text">
+                  Comfortable and stylish sneakers for everyday wear.
+                </p>
+                <div class="price">$119.99</div>
+                <button
+                  class="btn btn-primary-custom w-100 add-to-cart"
+                  data-product-id="7"
+                  data-product-name="Athletic Sneakers"
+                >
+                  <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 8 -->
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="product-card fade-in">
+              <div class="position-relative">
+                <img
+                  src="https://images.unsplash.com/photo-1594736797933-d0d4a734bb78?w=400&h=300&fit=crop"
+                  class="card-img-top"
+                  alt="Coffee Maker"
+                />
+                <span class="badge-new">New</span>
+                <button
+                  class="btn btn-light position-absolute top-0 end-0 m-2 rounded-circle add-to-wishlist"
+                  data-product-id="8"
+                >
+                  <i class="far fa-heart"></i>
+                </button>
+              </div>
+              <div class="card-body">
+                <h5 class="card-title">Premium Coffee Maker</h5>
+                <p class="card-text">
+                  Brew the perfect cup with our advanced coffee maker.
+                </p>
+                <div class="price">
+                  $199.99 <span class="original-price">$249.99</span>
+                </div>
+                <button
+                  class="btn btn-primary-custom w-100 add-to-cart"
+                  data-product-id="8"
+                  data-product-name="Premium Coffee Maker"
+                >
+                  <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
+
+        <div class="text-center mt-5">
+          <a href="products.html" class="btn btn-outline-custom btn-lg"
+            >View All Products</a
+          >
+        </div>
+      </div>
     </section>
 
     <!-- Statistics Section -->
     <section class="stats-section">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-3 col-md-6">
-                    <div class="stat-item fade-in">
-                        <div class="stat-number" data-target="50000">0</div>
-                        <div class="stat-label">Happy Customers</div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="stat-item fade-in">
-                        <div class="stat-number" data-target="10000">0</div>
-                        <div class="stat-label">Products Sold</div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="stat-item fade-in">
-                        <div class="stat-number" data-target="98">0</div>
-                        <div class="stat-label">Satisfaction Rate</div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="stat-item fade-in">
-                        <div class="stat-number" data-target="24">0</div>
-                        <div class="stat-label">Hours Support</div>
-                    </div>
-                </div>
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-3 col-md-6">
+            <div class="stat-item fade-in">
+              <div class="stat-number" data-target="50000">0</div>
+              <div class="stat-label">Happy Customers</div>
             </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="stat-item fade-in">
+              <div class="stat-number" data-target="10000">0</div>
+              <div class="stat-label">Products Sold</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="stat-item fade-in">
+              <div class="stat-number" data-target="98">0</div>
+              <div class="stat-label">Satisfaction Rate</div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="stat-item fade-in">
+              <div class="stat-number" data-target="24">0</div>
+              <div class="stat-label">Hours Support</div>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Newsletter Section -->
     <section class="newsletter-section">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-8 text-center">
-                    <h3 class="mb-4 fade-in">Stay Updated with Our Latest Deals</h3>
-                    <p class="mb-4 fade-in">Subscribe to our newsletter and get exclusive offers, new product updates, and special discounts delivered to your inbox.</p>
-                    <form id="newsletterForm" class="newsletter-form fade-in">
-                        <div class="input-group">
-                            <input type="email" class="form-control" placeholder="Enter your email address" required>
-                            <button class="btn btn-primary-custom" type="submit">
-                                <i class="fas fa-paper-plane me-2"></i>Subscribe
-                            </button>
-                        </div>
-                    </form>
-                </div>
-            </div>
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 text-center">
+            <h3 class="mb-4 fade-in">Stay Updated with Our Latest Deals</h3>
+            <p class="mb-4 fade-in">
+              Subscribe to our newsletter and get exclusive offers, new product
+              updates, and special discounts delivered to your inbox.
+            </p>
+            <form id="newsletterForm" class="newsletter-form fade-in">
+              <div class="input-group">
+                <input
+                  type="email"
+                  class="form-control"
+                  placeholder="Enter your email address"
+                  required
+                />
+                <button class="btn btn-primary-custom" type="submit">
+                  <i class="fas fa-paper-plane me-2"></i>Subscribe
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-4 col-md-6 mb-4">
-                    <h5>UmBer Store</h5>
-                    <p>Your trusted partner for premium quality products and exceptional shopping experience. We deliver excellence in every order.</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                    </div>
-                </div>
-                
-                <div class="col-lg-2 col-md-6 mb-4">
-                    <h5>Quick Links</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="products.html">Products</a></li>
-                        <li><a href="services.html">Services</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                    </ul>
-                </div>
-                
-                <div class="col-lg-2 col-md-6 mb-4">
-                    <h5>Categories</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="#">Electronics</a></li>
-                        <li><a href="#">Fashion</a></li>
-                        <li><a href="#">Home & Garden</a></li>
-                        <li><a href="#">Sports</a></li>
-                        <li><a href="#">Books</a></li>
-                    </ul>
-                </div>
-                
-                <div class="col-lg-4 col-md-6 mb-4">
-                    <h5>Contact Info</h5>
-                    <ul class="list-unstyled">
-                        <li><i class="fas fa-map-marker-alt me-2"></i>123 Commerce Street, Business District, City 12345</li>
-                        <li><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</li>
-                        <li><i class="fas fa-envelope me-2"></i>info@umberstore.com</li>
-                        <li><i class="fas fa-clock me-2"></i>Mon-Fri: 9AM-6PM, Sat-Sun: 10AM-4PM</li>
-                    </ul>
-                </div>
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 col-md-6 mb-4">
+            <h5>UmBer Store</h5>
+            <p>
+              Your trusted partner for premium quality products and exceptional
+              shopping experience. We deliver excellence in every order.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
             </div>
-            
-            <div class="footer-bottom">
-                <div class="row align-items-center">
-                    <div class="col-md-6">
-                        <p>&copy; 2024 UmBer Store. All rights reserved.</p>
-                    </div>
-                    <div class="col-md-6 text-md-end">
-                        <a href="#" class="me-3">Privacy Policy</a>
-                        <a href="#" class="me-3">Terms of Service</a>
-                        <a href="#">Cookie Policy</a>
-                    </div>
-                </div>
-            </div>
+          </div>
+
+          <div class="col-lg-2 col-md-6 mb-4">
+            <h5>Quick Links</h5>
+            <ul class="list-unstyled">
+              <li><a href="#home">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="products.html">Products</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-2 col-md-6 mb-4">
+            <h5>Categories</h5>
+            <ul class="list-unstyled">
+              <li><a href="#">Electronics</a></li>
+              <li><a href="#">Fashion</a></li>
+              <li><a href="#">Home & Garden</a></li>
+              <li><a href="#">Sports</a></li>
+              <li><a href="#">Books</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4 col-md-6 mb-4">
+            <h5>Contact Info</h5>
+            <ul class="list-unstyled">
+              <li>
+                <i class="fas fa-map-marker-alt me-2"></i>123 Commerce Street,
+                Business District, City 12345
+              </li>
+              <li><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</li>
+              <li><i class="fas fa-envelope me-2"></i>info@umberstore.com</li>
+              <li>
+                <i class="fas fa-clock me-2"></i>Mon-Fri: 9AM-6PM, Sat-Sun:
+                10AM-4PM
+              </li>
+            </ul>
+          </div>
         </div>
+
+        <div class="footer-bottom">
+          <div class="row align-items-center">
+            <div class="col-md-6">
+              <p>&copy; 2024 UmBer Store. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+              <a href="#" class="me-3">Privacy Policy</a>
+              <a href="#" class="me-3">Terms of Service</a>
+              <a href="#">Cookie Policy</a>
+            </div>
+          </div>
+        </div>
+      </div>
     </footer>
 
     <!-- Search Modal -->
     <div class="modal fade" id="searchModal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Search Products</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="input-group">
-                        <input type="text" class="form-control" id="searchInput" placeholder="Search for products...">
-                        <button class="btn btn-primary-custom" type="button">
-                            <i class="fas fa-search"></i>
-                        </button>
-                    </div>
-                </div>
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Search Products</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="input-group">
+              <input
+                type="text"
+                class="form-control"
+                id="searchInput"
+                placeholder="Search for products..."
+              />
+              <button class="btn btn-primary-custom" type="button">
+                <i class="fas fa-search"></i>
+              </button>
             </div>
+          </div>
         </div>
+      </div>
     </div>
 
     <!-- Cart Offcanvas -->
     <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
-        <div class="offcanvas-header">
-            <h5 class="offcanvas-title">Shopping Cart</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title">Shopping Cart</h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <div
+          class="cart-item d-flex align-items-center mb-3 p-2 border rounded"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=80&h=80&fit=crop"
+            class="me-3"
+            style="width: 60px; height: 60px; border-radius: 8px"
+          />
+          <div class="flex-grow-1">
+            <h6 class="mb-1">Wireless Headphones</h6>
+            <small class="text-muted">$129.99 x 1</small>
+          </div>
+          <button class="btn btn-sm btn-outline-danger">
+            <i class="fas fa-times"></i>
+          </button>
         </div>
-        <div class="offcanvas-body">
-            <div class="cart-item d-flex align-items-center mb-3 p-2 border rounded">
-                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=80&h=80&fit=crop" class="me-3" style="width: 60px; height: 60px; border-radius: 8px;">
-                <div class="flex-grow-1">
-                    <h6 class="mb-1">Wireless Headphones</h6>
-                    <small class="text-muted">$129.99 x 1</small>
-                </div>
-                <button class="btn btn-sm btn-outline-danger">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            
-            <div class="cart-item d-flex align-items-center mb-3 p-2 border rounded">
-                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=80&h=80&fit=crop" class="me-3" style="width: 60px; height: 60px; border-radius: 8px;">
-                <div class="flex-grow-1">
-                    <h6 class="mb-1">Smart Fitness Watch</h6>
-                    <small class="text-muted">$249.99 x 1</small>
-                </div>
-                <button class="btn btn-sm btn-outline-danger">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            
-            <div class="cart-item d-flex align-items-center mb-3 p-2 border rounded">
-                <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=80&h=80&fit=crop" class="me-3" style="width: 60px; height: 60px; border-radius: 8px;">
-                <div class="flex-grow-1">
-                    <h6 class="mb-1">Designer Sunglasses</h6>
-                    <small class="text-muted">$89.99 x 1</small>
-                </div>
-                <button class="btn btn-sm btn-outline-danger">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            
-            <hr>
-            <div class="d-flex justify-content-between mb-3">
-                <strong>Total: $469.97</strong>
-            </div>
-            <button class="btn btn-primary-custom w-100 mb-2">Checkout</button>
-            <button class="btn btn-outline-secondary w-100">View Cart</button>
+
+        <div
+          class="cart-item d-flex align-items-center mb-3 p-2 border rounded"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=80&h=80&fit=crop"
+            class="me-3"
+            style="width: 60px; height: 60px; border-radius: 8px"
+          />
+          <div class="flex-grow-1">
+            <h6 class="mb-1">Smart Fitness Watch</h6>
+            <small class="text-muted">$249.99 x 1</small>
+          </div>
+          <button class="btn btn-sm btn-outline-danger">
+            <i class="fas fa-times"></i>
+          </button>
         </div>
+
+        <div
+          class="cart-item d-flex align-items-center mb-3 p-2 border rounded"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=80&h=80&fit=crop"
+            class="me-3"
+            style="width: 60px; height: 60px; border-radius: 8px"
+          />
+          <div class="flex-grow-1">
+            <h6 class="mb-1">Designer Sunglasses</h6>
+            <small class="text-muted">$89.99 x 1</small>
+          </div>
+          <button class="btn btn-sm btn-outline-danger">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <hr />
+        <div class="d-flex justify-content-between mb-3">
+          <strong>Total: $469.97</strong>
+        </div>
+        <button class="btn btn-primary-custom w-100 mb-2">Checkout</button>
+        <button class="btn btn-outline-secondary w-100">View Cart</button>
+      </div>
     </div>
 
     <!-- Bootstrap 5.3 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
+
     <!-- Custom JavaScript -->
     <script src="js/main.js"></script>
-
-</body>
+  </body>
 </html>
